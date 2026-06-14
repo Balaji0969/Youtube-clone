@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Clone</title>
+
+    <style>
+
+        body{
+            margin:0;
+            font-family:Arial;
+            background-color:#0f0f0f;
+            color:white;
+
+            padding-top:70px;
+            padding-left:90px;
+        }
+
+        /* HEADER */
+
+        .header{
+            height:56px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+
+            background-color:#0f0f0f;
+
+            border-bottom:1px solid #303030;
+
+            z-index:100;
+        }
+
+        .left-section{
+            display:flex;
+            align-items:center;
+
+            width:180px;
+
+            padding-left:20px;
+        }
+
+        .logo{
+            margin-left:15px;
+
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        .middle-section{
+            flex:1;
+
+            display:flex;
+            align-items:center;
+
+            max-width:600px;
+
+            margin-left:50px;
+            margin-right:50px;
+        }
+
+        .right-section{
+            width:220px;
+
+            display:flex;
+            justify-content:space-evenly;
+            align-items:center;
+        }
+
+        .search-bar{
+            flex:1;
+
+            height:38px;
+
+            background-color:#121212;
+
+            border:1px solid #303030;
+
+            border-radius:20px 0 0 20px;
+
+            color:white;
+
+            padding-left:15px;
+        }
+
+        .search-btn{
+            width:64px;
+            height:42px;
+
+            border:none;
+
+            background-color:#222;
+
+            color:white;
+
+            border-radius:0 20px 20px 0;
+
+            cursor:pointer;
+        }
+
+        .mic-btn{
+            width:40px;
+            height:40px;
+
+            border:none;
+
+            border-radius:20px;
+
+            background-color:#222;
+
+            color:white;
+
+            margin-left:10px;
+
+            cursor:pointer;
+        }
+
+        .icon-btn{
+            background:none;
+
+            border:none;
+
+            color:white;
+
+            font-size:20px;
+
+            cursor:pointer;
+        }
+
+        .create-btn{
+            background:#272727;
+
+            color:white;
+
+            border:none;
+
+            padding:10px 16px;
+
+            border-radius:20px;
+
+            cursor:pointer;
+        }
+
+        .profile-pic{
+            width:32px;
+            height:32px;
+
+            border-radius:50%;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar{
+            position:fixed;
+
+            top:56px;
+            left:0;
+            bottom:0;
+
+            width:72px;
+
+            background-color:#0f0f0f;
+        }
+
+        .sidebar-link{
+            height:74px;
+
+            display:flex;
+            flex-direction:column;
+
+            justify-content:center;
+            align-items:center;
+
+            cursor:pointer;
+        }
+
+        .sidebar-link:hover{
+            background-color:#272727;
+        }
+
+        .icon{
+            font-size:22px;
+        }
+
+        .text{
+            font-size:10px;
+
+            margin-top:5px;
+        }
+
+        /* VIDEOS */
+
+        .videos-grid{
+            display:grid;
+
+            grid-template-columns:
+                repeat(3,300px);
+
+            gap:20px;
+        }
+
+        .video-preview{
+            width:300px;
+
+            position:relative;
+        }
+
+        .thumbnail{
+            width:100%;
+
+            border-radius:10px;
+
+            margin-bottom:10px;
+        }
+
+        .video-time{
+            position:absolute;
+
+            right:8px;
+            top:150px;
+
+            background-color:black;
+
+            color:white;
+
+            font-size:12px;
+
+            padding:4px 6px;
+
+            border-radius:4px;
+        }
+
+        .video-grid{
+            display:grid;
+
+            grid-template-columns:50px 1fr;
+        }
+
+        .profile{
+            width:40px;
+
+            border-radius:50%;
+        }
+
+        .video-title{
+            margin-top:0;
+
+            margin-bottom:8px;
+
+            font-size:15px;
+
+            font-weight:600;
+
+            line-height:20px;
+        }
+
+        .video-author{
+            color:gray;
+
+            font-size:14px;
+        }
+
+        .video-link{
+            color:#3ea6ff;
+
+            text-decoration:none;
+        }
+
+        .video-link:hover{
+            text-decoration:underline;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="left-section">
+            <button class="icon-btn">☰</button>
+
+            <div class="logo">
+                ▶ YouTube
+            </div>
+        </div>
+
+        <div class="middle-section">
+
+            <input class="search-bar"
+                   type="text"
+                   placeholder="Search">
+
+            <button class="search-btn">
+                🔍
+            </button>
+
+            <button class="mic-btn">
+                🎤
+            </button>
+
+        </div>
+
+        <div class="right-section">
+
+            <button class="create-btn">
+                + Create
+            </button>
+
+            <button class="icon-btn">
+                🔔
+            </button>
+
+            <img class="profile-pic"
+                 src="channel picturs/profile-1.jpg">
+
+        </div>
+
+    </header>
+
+    <!-- SIDEBAR -->
+
+    <nav class="sidebar">
+
+        <div class="sidebar-link">
+            <div class="icon">🏠</div>
+            <div class="text">Home</div>
+        </div>
+
+        <div class="sidebar-link">
+            <div class="icon">🎬</div>
+            <div class="text">Shorts</div>
+        </div>
+
+        <div class="sidebar-link">
+            <div class="icon">📺</div>
+            <div class="text">Subscriptions</div>
+        </div>
+
+        <div class="sidebar-link">
+            <div class="icon">👤</div>
+            <div class="text">You</div>
+        </div>
+
+    </nav>
+
+    <!-- VIDEOS START -->
+
+    <div class="videos-grid">
+
+                <!-- VIDEO 1 -->
+
+        <div class="video-preview">
+
+            <img class="thumbnail"
+                 src="hq720.avif">
+
+            <div class="video-time">
+                10:01
+            </div>
+
+            <div class="video-grid">
+
+                <div class="profile-picture">
+                    <img class="profile"
+                         src="channel picturs/profile-1.jpg">
+                </div>
+
+                <div class="video-info">
+
+                    <p class="video-title">
+                        How coaching industries KILLING students future?
+                    </p>
+
+                    <p class="video-author">
+                        NZM. ▶ 2.8K · 3d ago
+                    </p>
+
+                    <a class="video-link"
+                       href="https://www.youtube.com/watch?v=z6DhBNVityY"
+                       target="_blank">
+                        Watch Video
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO 2 -->
+
+        <div class="video-preview">
+
+            <img class="thumbnail"
+                 src="thumbnail-2.avif">
+
+            <div class="video-time">
+                18:22
+            </div>
+
+            <div class="video-grid">
+
+                <div class="profile-picture">
+                    <img class="profile"
+                         src="channel picturs/profile-2.jpg">
+                </div>
+
+                <div class="video-info">
+
+                    <p class="video-title">
+                        What Really Happened in the
+                        SUGALI PREETHI Murder Case?
+                        | Documentary
+                    </p>
+
+                    <p class="video-author">
+                        Sadiq Files. ▶ 726K · 1y ago
+                    </p>
+
+                    <a class="video-link"
+                       href="https://www.youtube.com/watch?v=ahOhjFjx0VU"
+                       target="_blank">
+                        Watch Video
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO 3 -->
+
+        <div class="video-preview">
+
+            <img class="thumbnail"
+                 src="hq720.avif">
+
+            <div class="video-time">
+                10:01
+            </div>
+
+            <div class="video-grid">
+
+                <div class="profile-picture">
+                    <img class="profile"
+                         src="channel picturs/profile-1.jpg">
+                </div>
+
+                <div class="video-info">
+
+                    <p class="video-title">
+                        How coaching industries KILLING students future?
+                    </p>
+
+                    <p class="video-author">
+                        NZM. ▶ 2.8K · 3d ago
+                    </p>
+
+                    <a class="video-link"
+                       href="https://www.youtube.com/watch?v=z6DhBNVityY"
+                       target="_blank">
+                        Watch Video
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+                <!-- VIDEO 4 -->
+
+        <div class="video-preview">
+
+            <img class="thumbnail"
+                 src="thumbnail-2.avif">
+
+            <div class="video-time">
+                18:22
+            </div>
+
+            <div class="video-grid">
+
+                <div class="profile-picture">
+                    <img class="profile"
+                         src="channel picturs/profile-2.jpg">
+                </div>
+
+                <div class="video-info">
+
+                    <p class="video-title">
+                        What Really Happened in the
+                        SUGALI PREETHI Murder Case?
+                        | Documentary
+                    </p>
+
+                    <p class="video-author">
+                        Sadiq Files. ▶ 726K · 1y ago
+                    </p>
+
+                    <a class="video-link"
+                       href="https://www.youtube.com/watch?v=ahOhjFjx0VU"
+                       target="_blank">
+                        Watch Video
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO 5 -->
+
+        <div class="video-preview">
+
+            <img class="thumbnail"
+                 src="hq720.avif">
+
+            <div class="video-time">
+                10:01
+            </div>
+
+            <div class="video-grid">
+
+                <div class="profile-picture">
+                    <img class="profile"
+                         src="channel picturs/profile-1.jpg">
+                </div>
+
+                <div class="video-info">
+
+                    <p class="video-title">
+                        How coaching industries KILLING students future?
+                    </p>
+
+                    <p class="video-author">
+                        NZM. ▶ 2.8K · 3d ago
+                    </p>
+
+                    <a class="video-link"
+                       href="https://www.youtube.com/watch?v=z6DhBNVityY"
+                       target="_blank">
+                        click
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VIDEO 6 -->
+
+        <div class="video-preview">
+
+            <img class="thumbnail"
+                 src="thumbnail-2.avif">
+
+            <div class="video-time">
+                18:22
+            </div>
+
+            <div class="video-grid">
+
+                <div class="profile-picture">
+                    <img class="profile"
+                         src="channel picturs/profile-2.jpg">
+                </div>
+
+                <div class="video-info">
+
+                    <p class="video-title">
+                        What Really Happened in the
+                        SUGALI PREETHI Murder Case?
+                        | Documentary
+                    </p>
+
+                    <p class="video-author">
+                        Sadiq Files. ▶ 726K · 1y ago
+                    </p>
+
+                    <a class="video-link"
+                       href="https://www.youtube.com/watch?v=ahOhjFjx0VU"
+                       target="_blank">
+                        Watch Video
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

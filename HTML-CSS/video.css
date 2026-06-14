@@ -1,0 +1,54 @@
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 300px);
+            gap: 20px;
+        }
+
+        .video-preview {
+            width: 300px;
+        }
+
+        .thumbnail {
+            width: 100%;
+            display: block;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 50px 1fr;
+        }
+
+        .profile-picture {
+            width: 50px;
+        }
+
+        .profile {
+            width: 40px;
+            border-radius: 50%;
+        }
+
+        .video-title {
+            margin-top: 0;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .video-author {
+            margin-top: 0;
+            font-size: 14px;
+            color: gray;
+            font-family: Arial, sans-serif;
+        }
+
+        .search{
+            b0rder:solid;
+            border-color: rgb(255, 0, 0)
+            ;
+        }
+    
